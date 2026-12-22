@@ -1,0 +1,77 @@
+public class Flight{
+    private static int nextId=1;
+    private final int id;
+    private String flightNumber;
+    private String destination;
+    private double distanceKm;
+    private int seats;
+    private int bookedSeats;
+    private boolean available;
+
+    public Flight(String flightNumber,String destination,double distanceKm,int seats){
+        this.id=nextId++;
+        setFlightNumber(flightNumber);
+        setDestination(destination);
+        setDistanceKm(distanceKm);
+        setSeats(seats);
+        this.bookedSeats=0;
+        this.available=true;}
+
+    public Flight(String flightNumber,String destination){
+        this(flightNumber,destination,1000.0,150);}
+
+    public int getId(){return id;}
+    public String getFlightNumber(){return flightNumber;}
+    public String getDestination(){return destination;}
+    public double getDistanceKm(){return distanceKm;}
+    public int getSeats(){return seats;}
+    public int getBookedSeats(){return bookedSeats;}
+    public boolean isAvailable(){return available;}
+
+    public void setFlightNumber(String flightNumber){
+        if(flightNumber==null||flightNumber.trim().isEmpty()){throw new IllegalArgumentException("flight number must not be empty");}
+        this.flightNumber=flightNumber.trim();}
+
+    public void setDestination(String destination){
+        if(destination==null||destination.trim().isEmpty()){throw new IllegalArgumentException("destination must not be empty");}
+        this.destination=destination.trim();}
+
+    public void setDistanceKm(double distanceKm){
+        if(distanceKm<=0){throw new IllegalArgumentException("distance must be positive");}
+        this.distanceKm=distanceKm;}
+
+    public void setSeats(int seats){
+        if(seats<=0){throw new IllegalArgumentException("seats must be positive");}
+        if(seats<bookedSeats){throw new IllegalArgumentException("seats cannot be less than already booked seats (" + bookedSeats + ")");}
+        this.seats=seats;}
+
+    public boolean book(){
+        if(!available||bookedSeats>=seats){return false;}
+        bookedSeats++;
+        return true;}
+
+    public boolean cancelBooking(){
+        if(bookedSeats==0){return false;}
+        bookedSeats--;
+        return true;}
+
+    public int getAvailableSeats(){
+        return seats-bookedSeats;}
+
+    public boolean isFull(){
+        return bookedSeats>=seats;}
+
+    public double getLoadFactor(){
+        return (double)bookedSeats/seats;}
+
+    public void cancel(){
+        available=false;}
+
+    public void activate(){
+        available=true;}
+
+    @Override
+    public String toString(){
+        return String.format("Flight[id=%d,number=%s,destination=%s,distance=%.1f km,"+"seats=%d,booked=%d,available=%s]",id,flightNumber,destination,distanceKm,seats,bookedSeats,available);}}
+
+}
