@@ -1,0 +1,43 @@
+public class FlightTest{
+    public static void main(String[] args){
+        Flight f=new Flight("KZ101","Almaty",1200.0,180);
+        check("normal: fields are saved",f.getFlightNumber().equals("KZ101")&&f.getDestination().equals("Almaty")&&f.getDistanceKm()==1200.0&&f.getSeats()==180);
+        check("normal: book() succeeds and increments booked",f.book()&&f.getBookedSeats()==1);
+        check("normal: cancelBooking() decrements booked",f.cancelBooking()&&f.getBookedSeats()==0);
+        check("normal: short constructor uses defaults",new Flight("KZ202","Astana").getSeats()==150&&new Flight("KZ202","Astana").getDistanceKm()==1000.0);
+
+        Flight oneSeat=new Flight("B1","X",1.0,1);
+        check("boundary: 1 seat is accepted",oneSeat.getSeats()==1);
+        check("boundary: booking the only seat fills the flight",oneSeat.book()&&oneSeat.isFull()&&!oneSeat.book());
+
+        Airport fullAirport=new Airport(1);
+        fullAirport.add(new Flight("F1","A"));
+        check("boundary: add to full container returns false",!fullAirport.add(new Flight("F2","B")));
+
+        Airport emptyAirport=new Airport(2);
+        check("boundary: averageDistance() on empty container is 0.0",emptyAirport.averageDistance()==0.0);
+        check("boundary: removeById on empty container returns false",!emptyAirport.removeById(1));
+
+        check("invalid: 0 seats is rejected", expectIllegal(()-> new Flight("KZ","A",100.0,0)));
+        check("invalid: negative distance is rejected",expectIllegal(()-> new Flight("KZ","A",-1.0,10)));
+        check("invalid: empty flight number is rejected",expectIllegal(()-> new Flight(" ","A")));
+        check("invalid: null destination is rejected",expectIllegal(()-> new Flight("KZ",null)));
+        check("invalid: setSeats below booked seats is rejected",expectIllegal(()->{
+            Flight g=new Flight("KZ","A",100.0,10);
+            g.book();
+            g.book();
+            g.setSeats(1);}));
+
+        check("invalid: negative container capacity is rejected",expectIllegal(()->new Airport(0)));
+    }
+
+    static boolean expectIllegal(Runnable action){
+        try{
+            action.run();
+            return false;
+        } catch(IllegalArgumentException e){return true;}
+    }
+
+    static void check(String name,boolean ok){
+        System.out.println((ok? "PASS:":"FAIL:")+name);}
+}
