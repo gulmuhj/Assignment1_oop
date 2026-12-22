@@ -1,1 +1,80 @@
+public class Airport {
+    private final Flight[] flights;
+    private int count;
+
+    public Airport(int capacity){
+        if(capacity<=0){throw new IllegalArgumentException("capacity must be positive");}
+        this.flights=new Flight[capacity];
+        this.count=0;}
+
+    public int getCapacity(){return flights.length;}
+    public int size(){return count;}
+    public boolean isFull(){return count==flights.length;}
+    public boolean isEmpty(){return count==0;}
+
+    public boolean add(Flight flight){
+        if(flight==null){return false;}
+        if(isFull()){return false;}
+        flights[count++]=flight;
+        return true;}
+
+    public boolean removeById(int id){
+        int index=indexOf(id);
+        if(index==-1){return false;}
+        for(int i=index;i<count-1;i++){
+            flights[i]=flights[i+1];}
+        flights[--count]=null;
+        return true;}
+
+     public Flight search(int id){
+        int index=indexOf(id);
+        return index==-1? null:flights[index];}
+
+    private int indexOf(int id){
+        for(int i=0;i<count;i++){
+            if(flights[i].getId()==id){
+                return i;}}
+        return -1;}
+
+    public double averageDistance(){
+        if(isEmpty()){return 0.0;}
+        double sum=0;
+        for(int i=0;i<count;i++){
+            sum+=flights[i].getDistanceKm();}
+        return sum/count;}
+
+    public int totalAvailableSeats(){
+        int total=0;
+        for(int i=0;i<count;i++){
+            total+=flights[i].getAvailableSeats();}
+        return total;}
+
+    public int countAvailableFlights(){
+        int n=0;
+        for(int i=0;i<count;i++){
+            if(flights[i].isAvailable()){n++;}}
+        return n;}
+
+    public Flight[] findByDestination(String destination){
+        if(destination==null){
+            return new Flight[0];}
+        int matches=0;
+        for(int i=0;i<count;i++){
+            if(flights[i].getDestination().equalsIgnoreCase(destination.trim())){
+                matches++;}}
+        Flight[] result=new Flight[matches];
+        int k=0;
+        for(int i=0;i<count;i++){
+            if(flights[i].getDestination().equalsIgnoreCase(destination.trim()){
+                result[k++]=flights[i];}}
+        return result;}
+
+    public void printAll(){
+        if(isEmpty()){
+            System.out.println("airport has no flights");
+            return;}
+        for(int i=0;i<count;i++){
+            System.out.println(" "+flights[i]);}
+    }
+}
 
