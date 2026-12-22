@@ -1,0 +1,87 @@
+public class Main{
+    public static void main(String[] args){
+        Airport airport=new Airport(5);
+        Flight f1=new Flight("KZ101","Almaty",1200.0,180);
+        Flight f2=new Flight("KZ202","Astana",980.5,150);
+        Flight f3=new Flight("KZ303","Almaty");
+        Flight f4=new Flight("KZ404","Shymkent",1500.0,2);
+
+        System.out.println("Created flights");
+        System.out.println(f1);
+        System.out.println(f2);
+        System.out.println(f3);
+        System.out.println(f4);
+        System.out.println("\nAdding to airport");
+        System.out.println("add f1:"+airport.add(f1));
+        System.out.println("add f2:"+airport.add(f2));
+        System.out.println("add f3:"+airport.add(f3));
+        System.out.println("add f4:"+airport.add(f4));
+        System.out.println("add null:"+airport.add(null));
+        System.out.println("\nAll flights");
+        airport.printAll();
+        System.out.println("\nBehaviour methods");
+        System.out.println("f1.book():"+f1.book());
+        System.out.println("f1.book():"+f1.book());
+        System.out.println("f1.getBookedSeats():"+f1.getBookedSeats());
+        System.out.println("f1.cancelBooking():"+f1.cancelBooking());
+        System.out.println("f1.getAvailableSeats():"+f1.getAvailableSeats());
+        System.out.println("f1.isFull():"+f1.isFull());
+        System.out.printf("f1.getLoadFactor():%.3f%n",f1.getLoadFactor());
+
+        System.out.println("f4.book():"+f4.book());
+        System.out.println("f4.book():"+f4.book());
+        System.out.println("f4.book() (full):"+f4.book());
+        System.out.println("f4.isFull():"+f4.isFull());
+
+        f2.cancel();
+        System.out.println("f2 after cancel():"+f2);
+        f2.activate();
+        System.out.println("f2 after activate():"+f2);
+
+        System.out.println("\nSearch by ID");
+        System.out.println("search(2):"+airport.search(2));
+        System.out.println("search(999):"+airport.search(999));
+
+        System.out.println("\nStatistics");
+        System.out.printf("averageDistance():%.2f%n",airport.averageDistance());
+        System.out.println("totalAvailableSeats():"+airport.totalAvailableSeats());
+        System.out.println("countAvailableFlights():"+airport.countAvailableFlights());
+
+        System.out.println("\nFilter: destination Almaty");
+        Flight[] almaty=airport.findByDestination("Almaty");
+        for(Flight f:almaty){ System.out.println(" "+f);}
+
+        System.out.println("\nRemove by ID");
+        System.out.println("removeById(3):"+airport.removeById(3));
+        System.out.println("removeById(3) again:"+airport.removeById(3));
+        System.out.println("size():"+airport.size());
+        airport.printAll();
+
+        System.out.println("\nValidation demo");
+        try{
+            new Flight("KZ999","Almaty",-50.0,100);
+        } catch(IllegalArgumentException e){
+            System.out.println("Rejected distance: "+e.getMessage());}
+        try{
+            new Flight("KZ999","Almaty",500.0,0);
+        } catch(IllegalArgumentException e){
+            System.out.println("Rejected seats:"+e.getMessage());}
+        try{
+            new Flight("","Almaty");
+        } catch(IllegalArgumentException e){
+            System.out.println("Rejected flight number:"+e.getMessage());}
+        try{
+            f1.setSeats(1);
+        } catch(IllegalArgumentException e){
+            System.out.println("Rejected setSeats:"+e.getMessage());}
+
+        System.out.println("\nFull container demo");
+        Airport small=new Airport(1);
+        System.out.println("add first:"+small.add(new Flight("A1", "B")));
+        System.out.println("add second (full):"+small.add(new Flight("A2", "C")));
+        System.out.println("\nEmpty container demo");
+        Airport empty=new Airport(3);
+        System.out.printf("averageDistance() on empty: %.2f%n",empty.averageDistance());
+        System.out.println("countAvailableFlights() on empty:"+empty.countAvailableFlights());
+        empty.printAll();
+    }
